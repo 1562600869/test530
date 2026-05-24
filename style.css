@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.unit-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 6px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.unit-btn {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.unit-btn.active {
+    background: #fff;
+    color: #667eea;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-left: 4px solid #667eea;
+    padding-left: 12px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.form-group label span {
+    font-weight: normal;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+
+.btn.secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn.secondary:hover {
+    background: #e0e0e0;
+}
+
+.btn.danger {
+    background: #ff6b6b;
+    color: #fff;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn.danger:hover {
+    background: #ff5252;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result.hidden {
+    display: none;
+}
+
+.bmi-value {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.bmi-value span:last-child {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-left: 10px;
+}
+
+.bmi-category {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.bmi-category span:last-child {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.bmi-range {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.category-underweight { color: #ff9f43 !important; }
+.category-normal { color: #26de81 !important; }
+.category-overweight { color: #fa8231 !important; }
+.category-obese { color: #eb3b5a !important; }
+
+#weightChart {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.chart-note {
+    text-align: center;
+    color: #999;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background 0.3s ease;
+}
+
+.history-item:hover {
+    background: #e9ecef;
+}
+
+.history-item .date {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.history-item .weight-info {
+    text-align: right;
+}
+
+.history-item .weight {
+    font-weight: bold;
+    color: #333;
+    font-size: 1.05rem;
+}
+
+.history-item .bmi {
+    font-size: 0.8rem;
+    color: #888;
+    margin-left: 8px;
+}
+
+.history-item .delete-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 5px;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.history-item .delete-btn:hover {
+    color: #ff5252;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card {
+        padding: 18px;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI计算器 & 体重追踪</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>BMI计算器 & 体重追踪</h1>
+        
+        <div class="unit-toggle">
+            <button id="metricBtn" class="unit-btn active">公制 (cm/kg)</button>
+            <button id="imperialBtn" class="unit-btn">英制 (英寸/磅)</button>
+        </div>
+
+        <div class="card">
+            <h2>计算BMI</h2>
+            <div class="form-group">
+                <label for="height">身高 <span id="heightUnit">(cm)</span></label>
+                <input type="number" id="height" step="0.1" placeholder="请输入身高">
+            </div>
+            <div class="form-group">
+                <label for="weight">体重 <span id="weightUnit">(kg)</span></label>
+                <input type="number" id="weight" step="0.1" placeholder="请输入体重">
+            </div>
+            <button id="calcBtn" class="btn primary">计算BMI</button>
+            <button id="recordBtn" class="btn secondary">记录今日体重</button>
+            
+            <div id="result" class="result hidden">
+                <div class="bmi-value">
+                    <span>BMI:</span>
+                    <span id="bmiValue">--</span>
+                </div>
+                <div class="bmi-category">
+                    <span>分类:</span>
+                    <span id="bmiCategory">--</span>
+                </div>
+                <div class="bmi-range">
+                    <span id="bmiRangeText">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>体重变化趋势</h2>
+            <canvas id="weightChart" width="600" height="300"></canvas>
+            <p class="chart-note">最近20次记录</p>
+        </div>
+
+        <div class="card">
+            <h2>历史记录</h2>
+            <div id="historyList" class="history-list">
+                <p class="empty">暂无记录</p>
+            </div>
+            <button id="clearBtn" class="btn danger">清空所有记录</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
